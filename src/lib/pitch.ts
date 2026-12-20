@@ -1,7 +1,9 @@
 /** Contenido editable del pitch. Cambia aquí el equipo y las notas del presentador. */
 export const EQUIPO: { nombre: string; rol: string }[] = [
-  { nombre: "Alejandro Fernández Andreo", rol: "negocio y ventas" },
-  { nombre: "[Segundo nombre]", rol: "[rol]" },
+  { nombre: "Alejandro Fernández Andreo", rol: "cofundador, negocio y ventas" },
+  { nombre: "Oisín Foley", rol: "cofundador" },
+  { nombre: "Marco Antonio Durini", rol: "cofundador" },
+  { nombre: "Lara Marzini", rol: "cofundadora" },
 ];
 
 /** Notas del presentador, una por diapositiva (tecla N). */
