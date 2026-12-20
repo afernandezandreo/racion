@@ -1,0 +1,458 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+
+@theme inline {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --color-grid: var(--grid);
+  --color-segmento: var(--segmento);
+  --color-apricot: var(--apricot);
+  --color-apricot-foreground: var(--apricot-foreground);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn-ink: var(--warn-ink);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-alert: var(--alert);
+  --color-alert-soft: var(--alert-soft);
+  --color-none: var(--none);
+  --color-chat: var(--chat);
+  --color-chat-bubble: var(--chat-bubble);
+}
+
+html { color-scheme: light; }
+:root {
+  --radius: 16px;
+  --background: #F5F5F7;
+  --foreground: #1D1D1F;
+  --card: #FFFFFF;
+  --card-foreground: #1D1D1F;
+  --popover: #FFFFFF;
+  --popover-foreground: #1D1D1F;
+  --primary: #0066CC;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F2F2F5;
+  --secondary-foreground: #1D1D1F;
+  --muted: #F2F2F5;
+  --muted-foreground: #6E6E73;
+  --accent: #E8F1FB;
+  --accent-foreground: #0052A3;
+  --destructive: #B3261E;
+  --destructive-foreground: #FFFFFF;
+  --border: #E5E5EA;
+  --input: #D2D2D7;
+  --ring: #0066CC;
+  --apricot: #E2725B;
+  --apricot-foreground: #1D1D1F;
+  --ok: #1F7A52;
+  --ok-ink: #1F7A52;
+  --ok-soft: #E3F1EA;
+  --warn: #9A6400;
+  --warn-ink: #9A6400;
+  --warn-soft: #FBF0D9;
+  --alert: #B3261E;
+  --alert-soft: #FBE4E2;
+  --none: #EDEDF0;
+  --grid: #EDEDF0;
+  --segmento: #E8E8ED;
+  --chat: #ECE8DF;
+  --chat-bubble: #DCF2E4;
+  --logo-light: #EDEDF0;
+  /* Firma de marca: solo logo, indicador del plato y cabecera de /presentacion */
+  --grad-firma: linear-gradient(120deg, #F2A160 0%, #E2725B 40%, #16264A 100%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    font-size: 17px;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.022em;
+  }
+  .tabular-nums, table {
+    font-variant-numeric: tabular-nums;
+  }
+  body {
+    background-color: var(--color-background);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss01";
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  border-radius: 12px;
+  padding: 0.6rem 1.1rem;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background 0.15s, box-shadow 0.15s, transform 0.15s, filter 0.15s;
+  &:active {
+    transform: scale(0.96);
+  }
+  &:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+@utility btn-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  &:hover {
+    background: color-mix(in oklab, var(--primary) 88%, black);
+  }
+}
+@utility btn-apricot {
+  background: var(--apricot);
+  color: var(--apricot-foreground);
+  &:hover {
+    background: color-mix(in oklab, var(--apricot) 88%, black);
+  }
+}
+@utility btn-secondary {
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--input);
+  &:hover {
+    background: var(--muted);
+  }
+}
+@utility btn-xl {
+  min-height: 4rem;
+  font-size: 1.15rem;
+  width: 100%;
+}
+@utility field {
+  min-height: 3rem;
+  width: 100%;
+  border: 2px solid var(--input);
+  background: var(--card);
+  color: var(--foreground);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  &:focus {
+    outline: 3px solid color-mix(in oklab, var(--ring) 40%, transparent);
+    border-color: var(--ring);
+  }
+}
+@utility panel {
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+@keyframes subir {
+  0% {
+    transform: translateY(40px);
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--alert) 60%, transparent);
+  }
+  60% {
+    transform: translateY(0);
+    box-shadow: 0 0 0 8px color-mix(in oklab, var(--alert) 25%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+@utility anim-subir {
+  animation: subir 1.2s ease-out 2;
+}
+
+@utility btn-calido {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  &:hover { background: color-mix(in oklab, var(--primary) 88%, black); }
+}
+@utility banda-firma {
+  background: var(--grad-firma);
+  color: #fff;
+  border-radius: 20px;
+}
+@utility cifra-firma {
+  color: var(--foreground);
+}
+@utility linea-firma {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 1px;
+    background: var(--border);
+  }
+}
+@utility tab-activa {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0.5rem; right: 0.5rem; bottom: 0;
+    height: 4px;
+    border-radius: 4px 4px 0 0;
+    background: var(--grad-firma);
+  }
+}
+@utility pestanas-fade {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@utility aparecer {
+  animation: aparecer 0.2s ease-out backwards;
+  animation-delay: var(--retraso, 0ms);
+}
+@keyframes pulso-alerta {
+  0%, 100% { box-shadow: inset 0 0 0 0 transparent; }
+  50% { box-shadow: inset 0 0 26px 2px color-mix(in oklab, var(--alert) 40%, transparent); }
+}
+@utility aviso-alerta {
+  background: var(--alert-soft);
+  border-left: 6px solid var(--alert);
+}
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+/* Movimiento: solo transform y opacity salvo donde se indica */
+@utility esqueleto {
+  position: relative;
+  overflow: hidden;
+  background: var(--muted);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--card) 70%, transparent), transparent);
+    transform: translateX(-100%);
+    animation: brillo 1.3s ease-in-out infinite;
+  }
+}
+@keyframes brillo { to { transform: translateX(100%); } }
+
+@utility indicador-tab {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--primary);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes revelar-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@utility revelar-x {
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: revelar-x 0.7s ease-out backwards;
+  animation-delay: var(--retraso, 0ms);
+}
+
+@keyframes desplegar { from { grid-template-rows: 0fr; opacity: 0; } to { grid-template-rows: 1fr; opacity: 1; } }
+@utility desplegar {
+  display: grid;
+  grid-template-rows: 1fr;
+  animation: desplegar 0.28s ease-out;
+  & > * { overflow: hidden; min-height: 0; }
+}
+
+@keyframes escaneo { from { transform: translateY(0); } to { transform: translateY(100%); } }
+@utility escaneo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: escaneo 1.4s ease-in-out infinite alternate;
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 4px;
+    background: var(--grad-firma);
+    box-shadow: 0 0 18px 4px rgb(242 161 96 / 0.55);
+  }
+}
+
+@keyframes dibujar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@utility dibujar-check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: dibujar 0.45s ease-out backwards;
+}
+
+@keyframes pop { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@utility pop { animation: pop 0.25s cubic-bezier(.3,1.6,.5,1) backwards; }
+
+@keyframes burbuja {
+  0% { transform: translateY(10px) scale(0.92); opacity: 0; }
+  60% { transform: translateY(0) scale(1.03); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@utility burbuja { transform-origin: top left; animation: burbuja 0.45s ease-out backwards; }
+
+@keyframes deslizar-entrada { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
+@utility deslizar-entrada { animation: deslizar-entrada 0.25s ease-out; }
+
+@keyframes toast-entrada { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+@utility toast-entrada { animation: toast-entrada 0.2s ease-out; }
+
+@keyframes banda-baja { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
+@utility banda-entrada {
+  animation: banda-baja 0.3s ease-out, pulso-alerta 0.9s ease-in-out 0.3s 2;
+  transition: transform 0.2s ease-in, opacity 0.2s ease-in;
+}
+@utility banda-saliendo { transform: translateY(-100%); opacity: 0; }
+
+@utility etiqueta-estado { transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+html.presentar { font-size: 21px; }
+
+/* Pitch (/pitch): estética editorial propia */
+@theme inline {
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --color-papel: #F6F1EA;
+  --color-papel-ink: #1B1712;
+  --color-papel-sec: #6B6259;
+  --color-tinta: #0F1622;
+  --color-tinta-ink: #F6F1EA;
+  --color-tinta-sec: #A9B3C4;
+  --color-albaricoque: #F2A160;
+  --color-coral: #E2725B;
+  --color-rojo: #C2452F;
+  --color-noche: #16264A;
+}
+@keyframes latido { 0%, 100% { transform: scale(1); opacity: 0.55; } 50% { transform: scale(1.35); opacity: 1; } }
+@utility latido { transform-box: fill-box; transform-origin: center; animation: latido 1.6s ease-in-out infinite; }
+@keyframes pulso-rojo { 0% { box-shadow: 0 0 0 0 rgb(194 69 47 / 0.7); } 100% { box-shadow: 0 0 0 28px rgb(194 69 47 / 0); } }
+@utility pulso-rojo { animation: pulso-rojo 1.2s ease-out 3; }
+@keyframes cuadro { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@utility cuadro { animation: cuadro 0.25s ease-out backwards; }
+@utility diapo { transition: opacity 0.4s ease; }
+@keyframes escena-caida { from { stroke-dasharray: 0 400; } to { stroke-dasharray: 400 0; } }
+@utility escena-caida { animation: escena-caida 0.9s ease-out backwards; }
+
+/* Presentation identity is intentionally confined to the two scene routes. */
+@theme inline {
+  --color-escena-bebida: var(--escena-bebida);
+}
+.escena-marca {
+  --background: oklch(0.97154451 0.00793404 253.85260347);
+  --card: oklch(0.99385168 0.00285428 264.54224292);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --foreground: oklch(0.25351537 0.06257248 258.38982966);
+  --muted-foreground: oklch(0.48337252 0.05210178 255.77199568);
+  --primary: oklch(0.47341448 0.13943909 256.78101411);
+  --primary-foreground: var(--card);
+  --escena-bebida: oklch(0.57160975 0.09598509 208.81670222);
+  --secondary: var(--accent);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--accent);
+  --accent: oklch(0.94107931 0.01898004 248.02968479);
+  --accent-foreground: var(--primary);
+  --border: oklch(0.88468271 0.02627506 248.12503919);
+  --input: var(--border);
+  --ring: var(--primary);
+  --alert: oklch(0.56905759 0.17358063 27.05325688);
+  --alert-soft: oklch(0.94535083 0.02120787 28.32970852);
+  --destructive: var(--alert);
+  --destructive-foreground: var(--card);
+  --warn: oklch(0.59090368 0.13245238 65.11682474);
+  --warn-ink: var(--warn);
+  --warn-soft: var(--accent);
+  --ok: var(--escena-bebida);
+  --ok-ink: var(--escena-bebida);
+  --ok-soft: var(--accent);
+  --apricot: var(--escena-bebida);
+  --font-sans: "Atkinson Hyperlegible", sans-serif;
+  --font-display: "Bricolage Grotesque", sans-serif;
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+}
+.escena-marca :is(h1, h2, h3, .tabular-nums, strong, .escena-titular) {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 80;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.escena-marca :is(.text-sm, .text-muted-foreground, svg text, .escena-meta) {
+  font-family: "IBM Plex Mono", monospace;
+  letter-spacing: 0;
+}
+.escena-marca .text-muted-foreground:not(.text-sm):not(.escena-meta) {
+  font-family: var(--font-sans);
+}
+.escena-logo {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 80;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--foreground);
+  letter-spacing: 0;
+}
+.escena-logo-plato { width: 34px; height: 41px; margin-inline: 1px; }
+.escena-marca .escaneo::before {
+  background: var(--escena-bebida);
+  box-shadow: 0 0 18px 4px color-mix(in oklab, var(--escena-bebida) 40%, transparent);
+}
+.escena-movil .escena-logo { font-size: 28px; }
+.escena-movil .escena-logo-plato { width: 27px; height: 33px; }
+.escena-movil .escena-foto { min-height: 240px; flex-basis: 0; }
+.escena-marca[aria-label="Informe para el médico"] { gap: 16px; }
